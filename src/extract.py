@@ -99,12 +99,15 @@ def write_json_atomic(path: Path, payload: dict) -> None:
 def extract_day(day: str, cfg: ExtractConfig | None = None) -> Path:
     cfg = cfg or ExtractConfig()
     day_dir = BRONZE_DIR / day
-    shutil.rmtree(day_dir, ignore_errors=True)
-    day_dir.mkdir(parents=True)
+    staging_dir = BRONZE_DIR / f".{day}.staging"
+    shutil.rmtree(staging_dir, ignore_errors=True)
+    staging_dir.mkdir(parents=True)
     pages = rows = 0
     for page, body in iter_pages(day, cfg):
-        write_json_atomic(day_dir / f"page_{page}.json", body)
+        write_json_atomic(staging_dir / f"page_{page}.json", body)
         pages += 1
         rows += len(body["items"])
+    shutil.rmtree(day_dir, ignore_errors=True)
+    staging_dir.rename(day_dir)
     log.info("EXTRACT_DONE date=%s pages=%d rows=%d dir=%s", day, pages, rows, day_dir)
     return day_dir
