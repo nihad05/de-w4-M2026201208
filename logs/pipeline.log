@@ -118,3 +118,25 @@
 2026-12-18 23:49:18,334 INFO w4 LOAD_DONE date=2026-11-04 rows=3 count_before=21 count_after=21
 2026-12-18 23:49:18,334 INFO w4 DAY_DONE date=2026-11-04 gold_count=21
 2026-12-18 23:49:18,334 INFO w4 RUN_END days=1
+2026-12-18 23:55:37,512 INFO w4 RUN_START student=M2026201208 api_seed=2026201208 days=2026-11-05 max_retries=6 base_delay_s=0.50 max_delay_s=10.00 timeout_s=5.0
+2026-12-18 23:55:37,521 INFO w4 REQUEST date=2026-11-05 page=1 attempt=1 status=200
+2026-12-18 23:55:37,523 INFO w4 REQUEST date=2026-11-05 page=2 attempt=1 status=200
+2026-12-18 23:55:37,524 INFO w4 REQUEST date=2026-11-05 page=3 attempt=1 status=200
+2026-12-18 23:55:37,526 INFO w4 REQUEST date=2026-11-05 page=4 attempt=1 status=200
+2026-12-18 23:55:37,527 INFO w4 EXTRACT_DONE date=2026-11-05 pages=4 rows=72 dir=/Users/nihad/Downloads/de-w4-M2026201208/data/bronze/2026-11-05
+2026-12-18 23:55:37,599 INFO w4 TRANSFORM_DONE date=2026-11-05 silver_rows=72 gold_rows=3 silver=/Users/nihad/Downloads/de-w4-M2026201208/data/silver/date=2026-11-05/readings.parquet gold=/Users/nihad/Downloads/de-w4-M2026201208/data/gold/date=2026-11-05/sensor_daily.parquet
+2026-12-18 23:55:37,651 INFO w4 LOAD_DONE date=2026-11-05 rows=3 count_before=21 count_after=21
+2026-12-18 23:55:37,651 INFO w4 DAY_DONE date=2026-11-05 gold_count=21
+2026-12-18 23:55:37,651 INFO w4 RUN_END days=1
+2026-12-18 23:55:38,046 INFO w4 RUN_START student=M2026201208 api_seed=2026201208 days=2026-11-05 max_retries=6 base_delay_s=0.50 max_delay_s=10.00 timeout_s=5.0
+2026-12-18 23:55:38,049 INFO w4 REQUEST date=2026-11-05 page=1 attempt=1 status=200
+2026-12-18 23:55:38,051 INFO w4 REQUEST date=2026-11-05 page=2 attempt=1 status=503
+2026-12-18 23:55:38,051 INFO w4 RETRY date=2026-11-05 page=2 attempt=1 reason=503 wait_s=0.059
+2026-12-18 23:55:38,117 INFO w4 REQUEST date=2026-11-05 page=2 attempt=2 status=200
+2026-12-18 23:55:38,118 INFO w4 REQUEST date=2026-11-05 page=3 attempt=1 status=200
+2026-12-18 23:55:38,119 INFO w4 REQUEST date=2026-11-05 page=4 attempt=1 status=200
+2026-12-18 23:55:38,120 INFO w4 EXTRACT_DONE date=2026-11-05 pages=4 rows=72 dir=/Users/nihad/Downloads/de-w4-M2026201208/data/bronze/2026-11-05
+2026-12-18 23:55:38,143 INFO w4 TRANSFORM_DONE date=2026-11-05 silver_rows=72 gold_rows=3 silver=/Users/nihad/Downloads/de-w4-M2026201208/data/silver/date=2026-11-05/readings.parquet gold=/Users/nihad/Downloads/de-w4-M2026201208/data/gold/date=2026-11-05/sensor_daily.parquet
+2026-12-18 23:55:38,166 INFO w4 LOAD_DONE date=2026-11-05 rows=3 count_before=21 count_after=21
+2026-12-18 23:55:38,166 INFO w4 DAY_DONE date=2026-11-05 gold_count=21
+2026-12-18 23:55:38,166 INFO w4 RUN_END days=1

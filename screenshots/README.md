@@ -1,13 +1,15 @@
-# Ekran görüntüləri — yoxlama siyahısı
+# Ekran görüntüləri
 
-Hər terminal görüntüsündə `whoami`, `date` və ID (`M2026201208`) görünməlidir.
+Terminal görüntülərində `whoami`, `date` və ID (`M2026201208`) görünür. Airflow görüntülərində DAG adı `week4_M2026201208`-dir.
 
 | Fayl | Nə göstərir | Əmr |
 |---|---|---|
-| `01_api_server.png` | Server, şəhər=Şamaxı, sensor sayı=3 | `whoami; date; echo ID=M2026201208; python mock_api_w4.py 2026201208` |
-| `02_curl_headers.png` | `429` + `Retry-After` | `curl -i "http://localhost:8000/v1/readings?date=2026-11-03"` (bir neçə dəfə) |
-| `03_idempotency.png` | `COUNT(*)` iki run-dan sonra dəyişmir | `scripts/idempotency_demo.sh 2026-11-03` |
-| `04_airflow_graph.png` | DAG `week4_M2026201208` qraf görünüşü | UI → DAG → Graph |
-| `05_airflow_runs.png` | 7 uğurlu backfill run-ı | UI → DAG → Grid |
-| `06_airflow_task_log.png` | Bir taskın logu (`RETRY` sətirləri ilə) | UI → `extract` → Logs |
-| `07_log_report.png` | REPORT.md rəqəmləri | `python -m src.log_report` |
+| `01_api_server.png` | Fərdi API: şəhər=Şamaxı, sensor sayı=3 | `python3 mock_api_w4.py 2026201208` |
+| `02_curl_headers.png` | `200`, `429` + `Retry-After: 2`, `503` | `curl -si ".../v1/readings?date=2026-11-03"` × 15 |
+| `03_idempotency.png` | Eyni gün 2 dəfə: `COUNT(*)` 21 → 21 → 21 | `scripts/idempotency_demo.sh 2026-11-05` |
+| `04_airflow_graph.png` | Qraf: extract → transform → load (run 2026-11-07, hamısı success) | Airflow UI → Graph |
+| `05_airflow_runs.png` | Backfill 2026-11-01 … 11-07: 7 run, "Total success 7" | Airflow UI → Grid / Details |
+| `06_airflow_task_log.png` | `extract` logu (2026-11-05): `503 → RETRY wait_s=0.480 → 200` | Airflow UI → Logs |
+| `07_log_report.png` | REPORT.md rəqəmləri `logs/pipeline.log`-dan | `python -m src.log_report` |
+
+Airflow UI görüntüləri `airflow webserver` (yalnız 127.0.0.1) üzərindən headless Chrome ilə çəkilib. Scheduler işləmədiyi üçün sarı xəbərdarlıq görünür: backfill CLI ilə edilib, scheduler lazım deyil.

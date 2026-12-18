@@ -17,28 +17,29 @@ Tam terminal çıxışı: [`docs/api_exploration.txt`](docs/api_exploration.txt)
 ## 2. Log statistikası (`logs/pipeline.log`)
 
 Log aşağıdakı run-ları əhatə edir: idempotentlik sübutu (2026-11-03, 2 dəfə), `airflow dags test` (2026-11-03),
-Airflow backfill (2026-11-01 … 2026-11-07, 7 run), müdafiə üçün sınaq `--max-retries 0` (2026-11-04) və bərpa run-ı (2026-11-04).
+Airflow backfill (2026-11-01 … 2026-11-07, 7 run), müdafiə üçün sınaq `--max-retries 0` (2026-11-04), bərpa run-ı (2026-11-04)
+və ekran görüntüsü üçün idempotentlik demosu (2026-11-05, 2 dəfə).
 
 | Göstərici | Dəyər | Logda necə axtarmaq olar |
 |---|---|---|
-| Cəmi HTTP sorğu | **61** | `grep -c "REQUEST" logs/pipeline.log` |
-| `200` | 45 | `grep -c "status=200"` |
+| Cəmi HTTP sorğu | **70** | `grep -c "REQUEST" logs/pipeline.log` |
+| `200` | 53 | `grep -c "status=200"` |
 | `429` | **4** | `grep -c "status=429"` |
-| `503` | **12** | `grep -c "status=503"` |
+| `503` | **13** | `grep -c "status=503"` |
 | Timeout / connection error | 0 | `grep -c "status=ERR"` |
-| Təkrar cəhd (retry) | **15** (11 × `503`, 4 × `429`) | `grep -c "RETRY"` |
+| Təkrar cəhd (retry) | **16** (12 × `503`, 4 × `429`) | `grep -c "RETRY"` |
 | Təslim olma (`GIVE_UP`) | 1: yalnız `--max-retries 0` sınağında | `grep "GIVE_UP"` |
 | **Ən uzun gözləmə** | **2.440 s** | `RETRY date=2026-11-03 page=1 attempt=2 reason=429 wait_s=2.440` |
 
 Müşahidələr:
-- 16 xətadan 15-i retry ilə bərpa olundu. Yeganə uğursuzluq retry-ı qəsdən söndürdüyüm sınaqdır (`max_retries=0`).
+- 17 xətadan 16-sı retry ilə bərpa olundu. Yeganə uğursuzluq retry-ı qəsdən söndürdüyüm sınaqdır (`max_retries=0`).
 - Ən uzun gözləmələrin hamısı `429`-dandır: `Retry-After: 2` + `uniform(0, 0.5)` jitter → 2.0–2.5 s.
   `503` üçün full-jitter backoff ilk cəhddə 0–0.5 s, ikincidə 0–1 s arasında gözləyir.
-- Faktiki xəta tezliyi: (4 + 12) / 61 ≈ 26%. Kiçik seçmə üçün gözlənilən 23%-ə yaxındır.
+- Faktiki xəta tezliyi: (4 + 13) / 70 ≈ 24%. Kiçik seçmə üçün gözlənilən 23%-ə yaxındır.
 
 ## 3. İdempotentlik sübutu
 
-Tam çıxış: [`docs/idempotency_proof.txt`](docs/idempotency_proof.txt) (`scripts/idempotency_demo.sh`).
+Tam çıxış: [`docs/idempotency_proof.txt`](docs/idempotency_proof.txt) (`scripts/idempotency_demo.sh`), ekran: [`screenshots/03_idempotency.png`](screenshots/03_idempotency.png) (2026-11-05: 21 → 21 → 21).
 
 ```
 COUNT(*) əvvəl: 0
@@ -50,6 +51,9 @@ Backfill zamanı 2026-11-03 artıq yüklənmişdi, yenə də `count_before=9 cou
 7 gün × 3 sensor = **21 sətir**, gold cədvəlinin son `COUNT(*)`-u da **21**-dir.
 
 ## 4. Airflow
+
+Ekranlar: [qraf](screenshots/04_airflow_graph.png), [7 uğurlu run](screenshots/05_airflow_runs.png), [extract task logu](screenshots/06_airflow_task_log.png).
+
 
 - DAG: [`dags/week4_M2026201208.py`](dags/week4_M2026201208.py) — `extract >> transform >> load`, `op_kwargs={"day": "{{ ds }}"}`,
   `retries=3`, `retry_delay=10s`, `retry_exponential_backoff=True`, `max_active_runs=1`.

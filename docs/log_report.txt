@@ -1,9 +1,9 @@
 log file          : /Users/nihad/Downloads/de-w4-M2026201208/logs/pipeline.log
-total requests    : 61
-  status 200      : 45
+total requests    : 70
+  status 200      : 53
   status 429      : 4
-  status 503      : 12
-total retries     : 15  {'503': 11, '429': 4}
+  status 503      : 13
+total retries     : 16  {'503': 12, '429': 4}
 gave up           : 1
 longest wait      : 2.440s
   2026-12-18 23:23:09,564 INFO w4 RETRY date=2026-11-03 page=1 attempt=2 reason=429 wait_s=2.440
