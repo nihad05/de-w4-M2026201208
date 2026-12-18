@@ -1,0 +1,28 @@
+$ whoami
+nihad
+$ date
+Fri Dec 18 23:22:52 +04 2026
+Tələbə ID: M2026201208   (API: python mock_api_w4.py 2026201208)
+
+COUNT(*) əvvəl: 0
+
+=== run 1: python -m src.pipeline --date 2026-11-03 ===
+2026-12-18 23:22:52,752 INFO w4 RETRY date=2026-11-03 page=1 attempt=1 reason=503 wait_s=0.068
+2026-12-18 23:22:52,830 INFO w4 RETRY date=2026-11-03 page=2 attempt=1 reason=503 wait_s=0.124
+2026-12-18 23:22:52,972 INFO w4 RETRY date=2026-11-03 page=2 attempt=2 reason=503 wait_s=0.283
+2026-12-18 23:22:53,271 INFO w4 RETRY date=2026-11-03 page=3 attempt=1 reason=429 wait_s=2.199
+2026-12-18 23:22:55,489 INFO w4 RETRY date=2026-11-03 page=4 attempt=1 reason=503 wait_s=0.102
+2026-12-18 23:22:55,601 INFO w4 EXTRACT_DONE date=2026-11-03 pages=4 rows=72 dir=/Users/nihad/Downloads/de-w4-M2026201208/data/bronze/2026-11-03
+2026-12-18 23:22:55,756 INFO w4 LOAD_DONE date=2026-11-03 rows=3 count_before=0 count_after=3
+COUNT(*) run 1-dən sonra: 3
+
+=== run 2: python -m src.pipeline --date 2026-11-03 ===
+2026-12-18 23:22:56,202 INFO w4 EXTRACT_DONE date=2026-11-03 pages=4 rows=72 dir=/Users/nihad/Downloads/de-w4-M2026201208/data/bronze/2026-11-03
+2026-12-18 23:22:56,249 INFO w4 LOAD_DONE date=2026-11-03 rows=3 count_before=3 count_after=3
+COUNT(*) run 2-dən sonra: 3
+
+sensor  day         city    avg_temp_c  max_pm25  hours_pm25_over_35  loaded_at                
+------  ----------  ------  ----------  --------  ------------------  -------------------------
+S24-1   2026-11-03  Şamaxı  12.5        52.5      3                   2026-12-18T19:22:56+00:00
+S24-2   2026-11-03  Şamaxı  12.45       48.4      6                   2026-12-18T19:22:56+00:00
+S24-3   2026-11-03  Şamaxı  10.68       43.6      6                   2026-12-18T19:22:56+00:00

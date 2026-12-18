@@ -1,0 +1,49 @@
+/Users/nihad/Downloads/de-w4-M2026201208/.venv/lib/python3.12/site-packages/airflow/cli/commands/dag_command.py:48 UserWarning: Could not import graphviz. Rendering graph to the graphical format will not be possible.
+[2026-12-18T23:23:01.575+0400] {dagbag.py:588} INFO - Filling up the DagBag from /Users/nihad/Downloads/de-w4-M2026201208/dags
+[2026-12-18T23:23:02.057+0400] {dag.py:4435} INFO - dagrun id: week4_M2026201208
+[2026-12-18T23:23:02.061+0400] {dag.py:4451} INFO - created dagrun <DagRun week4_M2026201208 @ 2026-11-03 00:00:00+00:00: manual__2026-11-03T00:00:00+00:00, state:running, queued_at: None. externally triggered: False>
+[2026-12-18T23:23:02.067+0400] {dag.py:4396} INFO - [DAG TEST] starting task_id=extract map_index=-1
+[2026-12-18T23:23:02.068+0400] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: week4_M2026201208.extract manual__2026-11-03T00:00:00+00:00 [scheduled]>
+[2026-12-18 23:23:07,150] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='M2026201208' AIRFLOW_CTX_DAG_ID='week4_M2026201208' AIRFLOW_CTX_TASK_ID='extract' AIRFLOW_CTX_EXECUTION_DATE='2026-11-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-11-03T00:00:00+00:00'
+[2026-12-18T23:23:07.150+0400] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='M2026201208' AIRFLOW_CTX_DAG_ID='week4_M2026201208' AIRFLOW_CTX_TASK_ID='extract' AIRFLOW_CTX_EXECUTION_DATE='2026-11-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-11-03T00:00:00+00:00'
+[2026-12-18T23:23:07.153+0400] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-18T23:23:07.172+0400] {extract.py:59} INFO - REQUEST date=2026-11-03 page=1 attempt=1 status=429
+[2026-12-18T23:23:07.172+0400] {extract.py:74} INFO - RETRY date=2026-11-03 page=1 attempt=1 reason=429 wait_s=2.381
+[2026-12-18T23:23:09.563+0400] {extract.py:59} INFO - REQUEST date=2026-11-03 page=1 attempt=2 status=429
+[2026-12-18T23:23:09.564+0400] {extract.py:74} INFO - RETRY date=2026-11-03 page=1 attempt=2 reason=429 wait_s=2.440
+[2026-12-18T23:23:12.018+0400] {extract.py:59} INFO - REQUEST date=2026-11-03 page=1 attempt=3 status=200
+[2026-12-18T23:23:12.024+0400] {extract.py:59} INFO - REQUEST date=2026-11-03 page=2 attempt=1 status=200
+[2026-12-18T23:23:12.028+0400] {extract.py:59} INFO - REQUEST date=2026-11-03 page=3 attempt=1 status=200
+[2026-12-18T23:23:12.030+0400] {extract.py:59} INFO - REQUEST date=2026-11-03 page=4 attempt=1 status=503
+[2026-12-18T23:23:12.030+0400] {extract.py:74} INFO - RETRY date=2026-11-03 page=4 attempt=1 reason=503 wait_s=0.385
+[2026-12-18T23:23:12.423+0400] {extract.py:59} INFO - REQUEST date=2026-11-03 page=4 attempt=2 status=200
+[2026-12-18T23:23:12.425+0400] {extract.py:109} INFO - EXTRACT_DONE date=2026-11-03 pages=4 rows=72 dir=/Users/nihad/Downloads/de-w4-M2026201208/data/bronze/2026-11-03
+[2026-12-18 23:23:12,427] {python.py:240} INFO - Done. Returned value was: /Users/nihad/Downloads/de-w4-M2026201208/data/bronze/2026-11-03
+[2026-12-18T23:23:12.427+0400] {python.py:240} INFO - Done. Returned value was: /Users/nihad/Downloads/de-w4-M2026201208/data/bronze/2026-11-03
+[2026-12-18T23:23:12.454+0400] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-18T23:23:12.454+0400] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=week4_M2026201208, task_id=extract, run_id=manual__2026-11-03T00:00:00+00:00, execution_date=20261103T000000, start_date=, end_date=20261218T192312
+[2026-12-18T23:23:12.465+0400] {dag.py:4410} INFO - [DAG TEST] end task task_id=extract map_index=-1
+[2026-12-18T23:23:12.479+0400] {dag.py:4396} INFO - [DAG TEST] starting task_id=transform map_index=-1
+[2026-12-18T23:23:12.479+0400] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: week4_M2026201208.transform manual__2026-11-03T00:00:00+00:00 [scheduled]>
+[2026-12-18 23:23:12,494] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='M2026201208' AIRFLOW_CTX_DAG_ID='week4_M2026201208' AIRFLOW_CTX_TASK_ID='transform' AIRFLOW_CTX_EXECUTION_DATE='2026-11-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-11-03T00:00:00+00:00'
+[2026-12-18T23:23:12.494+0400] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='M2026201208' AIRFLOW_CTX_DAG_ID='week4_M2026201208' AIRFLOW_CTX_TASK_ID='transform' AIRFLOW_CTX_EXECUTION_DATE='2026-11-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-11-03T00:00:00+00:00'
+[2026-12-18T23:23:12.494+0400] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-18T23:23:12.582+0400] {transform.py:67} INFO - TRANSFORM_DONE date=2026-11-03 silver_rows=72 gold_rows=3 silver=/Users/nihad/Downloads/de-w4-M2026201208/data/silver/date=2026-11-03/readings.parquet gold=/Users/nihad/Downloads/de-w4-M2026201208/data/gold/date=2026-11-03/sensor_daily.parquet
+[2026-12-18 23:23:12,582] {python.py:240} INFO - Done. Returned value was: /Users/nihad/Downloads/de-w4-M2026201208/data/gold/date=2026-11-03/sensor_daily.parquet
+[2026-12-18T23:23:12.582+0400] {python.py:240} INFO - Done. Returned value was: /Users/nihad/Downloads/de-w4-M2026201208/data/gold/date=2026-11-03/sensor_daily.parquet
+[2026-12-18T23:23:12.585+0400] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-18T23:23:12.585+0400] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=week4_M2026201208, task_id=transform, run_id=manual__2026-11-03T00:00:00+00:00, execution_date=20261103T000000, start_date=, end_date=20261218T192312
+[2026-12-18T23:23:12.587+0400] {dag.py:4410} INFO - [DAG TEST] end task task_id=transform map_index=-1
+[2026-12-18T23:23:12.590+0400] {dag.py:4396} INFO - [DAG TEST] starting task_id=load map_index=-1
+[2026-12-18T23:23:12.590+0400] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: week4_M2026201208.load manual__2026-11-03T00:00:00+00:00 [scheduled]>
+[2026-12-18 23:23:12,594] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='M2026201208' AIRFLOW_CTX_DAG_ID='week4_M2026201208' AIRFLOW_CTX_TASK_ID='load' AIRFLOW_CTX_EXECUTION_DATE='2026-11-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-11-03T00:00:00+00:00'
+[2026-12-18T23:23:12.594+0400] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='M2026201208' AIRFLOW_CTX_DAG_ID='week4_M2026201208' AIRFLOW_CTX_TASK_ID='load' AIRFLOW_CTX_EXECUTION_DATE='2026-11-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-11-03T00:00:00+00:00'
+[2026-12-18T23:23:12.594+0400] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-18T23:23:12.650+0400] {load.py:66} INFO - LOAD_DONE date=2026-11-03 rows=3 count_before=3 count_after=3
+[2026-12-18 23:23:12,650] {python.py:240} INFO - Done. Returned value was: 3
+[2026-12-18T23:23:12.650+0400] {python.py:240} INFO - Done. Returned value was: 3
+[2026-12-18T23:23:12.652+0400] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-18T23:23:12.652+0400] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=week4_M2026201208, task_id=load, run_id=manual__2026-11-03T00:00:00+00:00, execution_date=20261103T000000, start_date=, end_date=20261218T192312
+[2026-12-18T23:23:12.655+0400] {dag.py:4410} INFO - [DAG TEST] end task task_id=load map_index=-1
+[2026-12-18T23:23:12.655+0400] {dagrun.py:854} INFO - Marking run <DagRun week4_M2026201208 @ 2026-11-03 00:00:00+00:00: manual__2026-11-03T00:00:00+00:00, state:running, queued_at: None. externally triggered: False> successful
+[2026-12-18T23:23:12.656+0400] {dagrun.py:905} INFO - DagRun Finished: dag_id=week4_M2026201208, execution_date=2026-11-03 00:00:00+00:00, run_id=manual__2026-11-03T00:00:00+00:00, run_start_date=2026-11-03 00:00:00+00:00, run_end_date=2026-12-18 19:23:12.655984+00:00, run_duration=3957792.655984, state=success, external_trigger=False, run_type=manual, data_interval_start=2026-11-02 00:00:00+00:00, data_interval_end=2026-11-03 00:00:00+00:00, dag_hash=None

@@ -1,0 +1,25 @@
+[2026-12-18T23:47:50.212+0400] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-18T23:47:50.217+0400] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: week4_M2026201208.extract backfill__2026-11-05T00:00:00+00:00 [queued]>
+[2026-12-18T23:47:50.219+0400] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: week4_M2026201208.extract backfill__2026-11-05T00:00:00+00:00 [queued]>
+[2026-12-18T23:47:50.219+0400] {taskinstance.py:2867} INFO - Starting attempt 1 of 4
+[2026-12-18T23:47:50.224+0400] {taskinstance.py:2890} INFO - Executing <Task(PythonOperator): extract> on 2026-11-05 00:00:00+00:00
+[2026-12-18T23:47:50.234+0400] {logging_mixin.py:190} WARNING - /Users/nihad/Downloads/de-w4-M2026201208/.venv/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=27074) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-12-18T23:47:50.231+0400] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'week4_M2026201208', 'extract', 'backfill__2026-11-05T00:00:00+00:00', '--job-id', '14', '--pool', 'default_pool', '--raw', '--subdir', 'DAGS_FOLDER/week4_M2026201208.py', '--cfg-path', '/var/folders/xk/rsf5jwy14w3fbvdcq8j08wwh0000gn/T/tmpx15gkrva']
+[2026-12-18T23:47:50.235+0400] {standard_task_runner.py:72} INFO - Started process 27084 to run task
+[2026-12-18T23:47:50.235+0400] {standard_task_runner.py:105} INFO - Job 14: Subtask extract
+[2026-12-18T23:47:50.254+0400] {task_command.py:467} INFO - Running <TaskInstance: week4_M2026201208.extract backfill__2026-11-05T00:00:00+00:00 [running]> on host Nihads-MacBook-Air.local
+[2026-12-18T23:47:50.279+0400] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='M2026201208' AIRFLOW_CTX_DAG_ID='week4_M2026201208' AIRFLOW_CTX_TASK_ID='extract' AIRFLOW_CTX_EXECUTION_DATE='2026-11-05T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='backfill__2026-11-05T00:00:00+00:00'
+[2026-12-18T23:47:50.280+0400] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-18T23:47:50.298+0400] {extract.py:59} INFO - REQUEST date=2026-11-05 page=1 attempt=1 status=503
+[2026-12-18T23:47:50.298+0400] {extract.py:74} INFO - RETRY date=2026-11-05 page=1 attempt=1 reason=503 wait_s=0.480
+[2026-12-18T23:47:50.786+0400] {extract.py:59} INFO - REQUEST date=2026-11-05 page=1 attempt=2 status=200
+[2026-12-18T23:47:50.793+0400] {extract.py:59} INFO - REQUEST date=2026-11-05 page=2 attempt=1 status=200
+[2026-12-18T23:47:50.798+0400] {extract.py:59} INFO - REQUEST date=2026-11-05 page=3 attempt=1 status=200
+[2026-12-18T23:47:50.805+0400] {extract.py:59} INFO - REQUEST date=2026-11-05 page=4 attempt=1 status=200
+[2026-12-18T23:47:50.808+0400] {extract.py:109} INFO - EXTRACT_DONE date=2026-11-05 pages=4 rows=72 dir=/Users/nihad/Downloads/de-w4-M2026201208/data/bronze/2026-11-05
+[2026-12-18T23:47:50.808+0400] {python.py:240} INFO - Done. Returned value was: /Users/nihad/Downloads/de-w4-M2026201208/data/bronze/2026-11-05
+[2026-12-18T23:47:50.817+0400] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-18T23:47:50.817+0400] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=week4_M2026201208, task_id=extract, run_id=backfill__2026-11-05T00:00:00+00:00, execution_date=20261105T000000, start_date=20261218T194750, end_date=20261218T194750
+[2026-12-18T23:47:50.829+0400] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-18T23:47:50.840+0400] {taskinstance.py:3901} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-12-18T23:47:50.840+0400] {local_task_job_runner.py:245} INFO - ::endgroup::

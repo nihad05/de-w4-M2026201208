@@ -1,0 +1,15 @@
+log file          : /Users/nihad/Downloads/de-w4-M2026201208/logs/pipeline.log
+total requests    : 61
+  status 200      : 45
+  status 429      : 4
+  status 503      : 12
+total retries     : 15  {'503': 11, '429': 4}
+gave up           : 1
+longest wait      : 2.440s
+  2026-12-18 23:23:09,564 INFO w4 RETRY date=2026-11-03 page=1 attempt=2 reason=429 wait_s=2.440
+top PM2.5 > 35 (sensor, day, hours, max_pm25):
+  ('S24-1', '2026-11-01', 8, 49.1)
+  ('S24-3', '2026-11-05', 7, 65.0)
+  ('S24-3', '2026-11-02', 7, 55.8)
+  ('S24-2', '2026-11-07', 7, 47.8)
+  ('S24-3', '2026-11-06', 6, 52.9)

@@ -1,0 +1,76 @@
+$ whoami && date && echo ID=M2026201208
+nihad
+Fri Dec 18 23:20:09 +04 2026
+ID=M2026201208
+
+$ curl -si 'http://localhost:8000/v1/readings?date=2026-11-03&page=1&per_page=20' | head -4
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.16
+Date: Fri, 18 Dec 2026 19:20:09 GMT
+Content-Type: application/json
+
+$ curl -si 'http://localhost:8000/v1/readings?date=2026-11-03&page=1&per_page=20' | head -4
+HTTP/1.0 429 Too Many Requests
+Server: BaseHTTP/0.6 Python/3.12.16
+Date: Fri, 18 Dec 2026 19:20:09 GMT
+Retry-After: 2
+
+$ curl -si 'http://localhost:8000/v1/readings?date=2026-11-03&page=1&per_page=20' | head -4
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.16
+Date: Fri, 18 Dec 2026 19:20:09 GMT
+Content-Type: application/json
+
+$ curl -si 'http://localhost:8000/v1/readings?date=2026-11-03&page=1&per_page=20' | head -4
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.16
+Date: Fri, 18 Dec 2026 19:20:09 GMT
+Content-Type: application/json
+
+$ curl -si 'http://localhost:8000/v1/readings?date=2026-11-03&page=1&per_page=20' | head -4
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.16
+Date: Fri, 18 Dec 2026 19:20:09 GMT
+Content-Type: application/json
+
+$ curl -si 'http://localhost:8000/v1/readings?date=2026-11-03&page=1&per_page=20' | head -4
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.16
+Date: Fri, 18 Dec 2026 19:20:09 GMT
+Content-Type: application/json
+
+$ curl -si 'http://localhost:8000/v1/readings?date=2026-11-03&page=1&per_page=20' | head -4
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.16
+Date: Fri, 18 Dec 2026 19:20:09 GMT
+Content-Type: application/json
+
+$ curl -si 'http://localhost:8000/v1/readings?date=2026-11-03&page=1&per_page=20' | head -4
+HTTP/1.0 429 Too Many Requests
+Server: BaseHTTP/0.6 Python/3.12.16
+Date: Fri, 18 Dec 2026 19:20:09 GMT
+Retry-After: 2
+
+$ curl -s '...date=2026-11-03&page=1&per_page=20' | jq '.items | length'
+20
+$ curl -s '...date=2026-11-03&page=2&per_page=20' | jq '.items | length'
+20
+$ curl -s '...date=2026-11-03&page=3&per_page=20' | jq '.items | length'
+20
+$ curl -s '...date=2026-11-03&page=4&per_page=20' | jq '.items | length'
+12
+$ curl -s '...date=2026-11-03&page=5&per_page=20' | jq '.items | length'
+0
+$ curl -s '...date=2026-11-03' | jq '.items[0]'
+{
+  "sensor": "S24-1",
+  "city": "Şamaxı",
+  "ts": "2026-11-03T00:00:00",
+  "temp_c": 10.0,
+  "pm25": 34.5
+}
+
+$ for i in $(seq 1 100); do curl -s -o /dev/null -w '%{http_code}\n' '...date=2026-11-03'; done | sort | uniq -c
+  71 200
+  11 429
+  18 503
