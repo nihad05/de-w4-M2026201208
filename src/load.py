@@ -24,11 +24,18 @@ CREATE TABLE IF NOT EXISTS {GOLD_TABLE} (
 )
 """
 
-INSERT = f"""
+UPSERT = f"""
 INSERT INTO {GOLD_TABLE}
     (sensor, day, city, avg_temp_c, max_pm25, hours_pm25_over_35, readings, loaded_at)
 VALUES
     (:sensor, :day, :city, :avg_temp_c, :max_pm25, :hours_pm25_over_35, :readings, :loaded_at)
+ON CONFLICT (sensor, day) DO UPDATE SET
+    city = excluded.city,
+    avg_temp_c = excluded.avg_temp_c,
+    max_pm25 = excluded.max_pm25,
+    hours_pm25_over_35 = excluded.hours_pm25_over_35,
+    readings = excluded.readings,
+    loaded_at = excluded.loaded_at
 """
 
 
@@ -54,7 +61,7 @@ def load_day(day: str) -> int:
     records = gold_records(day)
     with connect() as conn:
         before = count_rows(conn)
-        conn.executemany(INSERT, records)
+        conn.executemany(UPSERT, records)
         after = count_rows(conn)
     log.info("LOAD_DONE date=%s rows=%d count_before=%d count_after=%d", day, len(records), before, after)
     return after

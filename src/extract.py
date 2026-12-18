@@ -1,5 +1,6 @@
 import json
 import random
+import shutil
 import time
 from collections.abc import Iterator
 from datetime import datetime, timezone
@@ -98,7 +99,8 @@ def write_json_atomic(path: Path, payload: dict) -> None:
 def extract_day(day: str, cfg: ExtractConfig | None = None) -> Path:
     cfg = cfg or ExtractConfig()
     day_dir = BRONZE_DIR / day
-    day_dir.mkdir(parents=True, exist_ok=True)
+    shutil.rmtree(day_dir, ignore_errors=True)
+    day_dir.mkdir(parents=True)
     pages = rows = 0
     for page, body in iter_pages(day, cfg):
         write_json_atomic(day_dir / f"page_{page}.json", body)
